@@ -64,7 +64,7 @@ Este template foi concebido para ser:
 
 A versão completa e editável está disponível publicamente no Overleaf:
 
-🔗 *Insira aqui o link público do seu projeto no Overleaf*
+🔗 [OVERLEAF](https://www.overleaf.com/7158439285cwdjrhcknbrm#bbad4e)
 
 ---
 
