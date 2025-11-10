@@ -1,0 +1,140 @@
+% --- Definição da Classe do Documento ---
+% Exemplo: Se você usa o abntex2, seria algo como:
+% \documentclass[
+%     12pt,                   % Tamanho da fonte
+%     a4paper,                % Tipo de papel
+%     oneside,                % Documento de um lado (para impressão frente e verso, use twoside)
+%     final,                  % Versão final (para rascunho, use draft)
+%     % abnt-num,             % Numeração de seções ABNT (opcional, dependendo da sua necessidade)
+%     % sumario=tradicional,  % Sumário tradicional (com pontos)
+%     % lingua=abnt,          % Para formatar a língua portuguesa (opcional)
+% ]{abntex2} % Substitua 'abntex2' pela classe que você está usando (ex: article, book, memoir)
+
+% --- Codificação de entrada ---
+% Pode ser necessário configurar a codificação de entrada se não estiver no padrão UTF-8
+% \usepackage[utf8]{inputenc} % Já deve estar na maioria dos templates
+
+% --- Pacotes Básicos e Idioma ---
+\usepackage[T1]{fontenc}        % Habilita fontes com acentuação
+
+\usepackage{lmodern}            % Pacote de fontes
+\renewcommand{\familydefault}{\rmdefault} % Garante fonte Latin Modern Roman
+
+% --- Configurações de Quadros, Figuras e Tabelas ---
+\counterwithin{quadro}{chapter}
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+
+% --- Configurações para Listagem de Códigos (listings package) ---
+\usepackage{listings} % Carrega o pacote listings
+\renewcommand{\lstlistingname}{Código} % Altera o rótulo para "Código"
+\renewcommand{\lstlistlistingname}{Lista de códigos} % Altera o título da lista para "Lista de códigos"
+
+% Configura a ``Lista de Códigos'' conforme as regras da ABNT (para abnTeX2)
+% Este bloco geralmente é necessário para que a lista de códigos seja bem formatada com abnTeX2.
+\begingroup\makeatletter
+\let\newcounter\@gobble\let\setcounter\@gobbletwo
+\globaldefs\@ne \let\c@loldepth\@ne
+\newlistof{listings}{lol}{\lstlistlistingname}
+\newlistentry{lstlisting}{lol}{0}
+\endgroup
+
+\renewcommand{\cftlstlistingaftersnum}{\hfill--\hfill} % Ajusta o espaçamento na lista
+
+% Renomeia a lista de códigos para incluir "Código" na entrada
+\let\oldlstlistoflistings\lstlistoflistings
+\renewcommand{\lstlistoflistings}{%
+    \begingroup%
+    \let\oldnumberline\numberline%
+    \renewcommand{\numberline}{\lstlistingname\space\oldnumberline}%
+    \oldlstlistoflistings%
+    \endgroup
+}
+
+% Estilo de formatação para blocos de código
+\lstdefinestyle{master-thesis}{
+    basicstyle=\ttfamily, % Fonte monoespaçada
+    numbers=left,         % Números de linha à esquerda
+    numberstyle=\tiny,    % Estilo dos números de linha
+    frame=tb,             % Moldura superior e inferior
+    columns=fullflexible, % Ajuste de colunas
+    showstringspaces=false % Não mostra espaços em strings
+}
+\lstset{style=master-thesis} % Aplica o estilo definido
+
+% -----------------------------------
+% Carregamento e configuração pacotes
+% -----------------------------------
+%\usepackage{ufma-circe}
+
+% ---------------------------------------------------
+% Informações de dados para CAPA e FOLHA DE ROSTO
+% ---------------------------------------------------
+\titulo{Estudo das Propriedades Eletrônicas e de Armazenamento de Hidrogênio do Hidreto de Magnésio (MgH2) com Aplicação de Defeitos Substitucionais e Deformações Geométricas - Um Abordagem por Primeiros Princípios.}
+\autor{Bruno Henrique Dourado Macedo}
+\local{Foz do Iguaçu - Paraná}
+\data{2025}
+\orientador{Prof. Dr. Rodrigo Santos da Lapa}
+\coorientador{Prof. Dr. Luiz Cláudio de Carvalho}
+\curso{Curso de Engenharia Física}
+\instituicao{%
+  Universidade Federal da Integração Latino-Americana
+  \par
+  Curso de Engenharia Física
+  \par
+  Bacharel}
+\tipotrabalho{Monografia}		%Tese (Doutorado)}
+%\tituloG{Bacharel}
+
+% O preambulo deve conter o tipo do trabalho, o objetivo, 
+% o nome da instituição e a área de concentração
+
+\preambulo{Trabalho de Conclusão do Curso, como requisito obrigatório para a obtenção do título
+de licenciada em Ciências Humanas/Geografia pela da Universidade Federal do Maranhão (UFMA), Campus de Grajaú, MA. \bigskip \\Orientadora: \imprimirorientador}
+% ---
+
+% Comando para data formatada (já existente, mantido aqui para referência)
+% Este comando usa as variáveis \localapresentacao, \day, \month, \year
+\newcommand{\dataunila}{
+    \localapresentacao,
+    \number\day~de~\ifcase\month
+    \or janeiro%
+    \or fevereiro%
+    \or março%
+    \or abril%
+    \or maio%
+    \or junho%
+    \or julho%
+    \or agosto%
+    \or setembro%
+    \or outubro%
+    \or novembro%
+    \or dezembro%
+    \fi~de~\number\year.
+}
+
+\makeatletter
+% Deixa "et al." em itálico globalmente no abntex2cite
+\def\ABNTEXciteetal{\textit{et~al.}}
+
+% Redefine \cite para ser igual a \citeauthor + ano (sem parênteses, sem duplicação)
+\renewcommand{\cite}[1]{%
+  \citeauthor{#1},~\citeyear{#1}%
+}
+\makeatother
+
+\setlist[itemize]{left=0cm}
+%\setlist[enumerate]{left=1.5cm}
+%\setlist[description]{left=1.5cm}
+
+\usepackage{chngcntr}
+\counterwithout{footnote}{chapter}
+
+\setcounter{tocdepth}{4}
+\setcounter{secnumdepth}{4}
+
+\usepackage{etoolbox} % já deve estar ou pode adicionar
+\patchcmd{\thebibliography}
+  {\section*{\refname}} % procura essa linha
+  {\begin{center}\section*{\refname}\end{center}} % substitui por essa
+  {}{} % sucesso e falha silenciosos
